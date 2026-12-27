@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" role="img" aria-labelledby="title desc">
+  <title id="title">How the Pokédex uses a shared data source</title>
+  <desc id="desc">React sends requests to FastAPI. A local SQLite database built from a PokéAPI snapshot supports question answering, team selection and prompt writing. Users can enable language model explanations and local image generation.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; }
+    .title { font-size: 24px; font-weight: 700; fill: #172b40; }
+    .body { font-size: 18.5px; fill: #344d65; }
+    .out { font-size: 19px; font-weight: 600; }
+    .line { stroke: #7890a4; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="490" rx="16" fill="#f3f6f9"/>
+  <g transform="translate(26 24)">
+    <rect width="494" height="86" rx="12" fill="#182e45"/>
+    <g transform="translate(27 25)" stroke="#c4e0f4" stroke-width="2.6" fill="none">
+      <rect width="43" height="34" rx="5"/><path d="M0 10h43M8 5h3m4 0h3m-5 12-5 5 5 5m16-10 5 5-5 5"/>
+    </g>
+    <g fill="#fff" font-size="23" font-weight="600">
+      <text x="185" y="52">React + Vite</text><text x="391" y="52">FastAPI</text>
+    </g>
+    <path d="M280 43h38m-9-8 9 8-9 8" stroke="#89b7d6" stroke-width="3" fill="none"/>
+  </g>
+  <g transform="translate(560 24)">
+    <rect width="494" height="86" rx="12" fill="#182e45"/>
+    <g transform="translate(49 29)" stroke="#c4e0f4" stroke-width="2.6" fill="none">
+      <ellipse rx="20" ry="8"/><path d="M-20 0v27a20 8 0 0 0 40 0V0m-40 13a20 8 0 0 0 40 0"/>
+    </g>
+    <g fill="#fff" font-size="23" font-weight="600">
+      <text x="175" y="52" font-size="21">PokéAPI snapshot</text><text x="391" y="52">SQLite</text>
+    </g>
+    <path d="M280 43h38m-9-8 9 8-9 8" stroke="#89b7d6" stroke-width="3" fill="none"/>
+  </g>
+  <g class="line">
+    <path d="M273 110v27m534-27v27M190 164v-19q0-8 8-8h684q8 0 8 8v19m-350-27v27"/>
+    <path d="m183 157 7 7 7-7m336 0 7 7 7-7m336 0 7 7 7-7"/>
+  </g>
+  <g fill="#fff" stroke="#dbe3eb" stroke-width="1.5">
+    <rect x="26" y="175" width="328" height="291" rx="12"/>
+    <rect x="376" y="175" width="328" height="291" rx="12"/>
+    <rect x="726" y="175" width="328" height="291" rx="12"/>
+  </g>
+  <g class="title">
+    <text x="190" y="224">Pokédex Q&amp;A</text>
+    <text x="540" y="224">Teams of six</text>
+    <text x="890" y="224">Creative workshop</text>
+  </g>
+  <path d="M51 245h278m72 0h278m72 0h278" stroke="#dbe3eb" stroke-width="1.5"/>
+  <g class="body">
+    <text x="190" y="283">Identify species and filters</text>
+    <text x="190" y="322">SQL, evolution graph, type rules</text>
+    <text x="190" y="361">TF-IDF or E5 + FAISS</text>
+    <text x="540" y="283">Filter and lock candidates</text>
+    <text x="540" y="322">Check all 18 type matchups</text>
+    <text x="540" y="361">Run the genetic algorithm</text>
+    <text x="890" y="283">Choose theme, form and stage</text>
+    <text x="890" y="322">Extract visual cues from text</text>
+    <text x="890" y="361">Edit prompts · LoRA optional</text>
+  </g>
+  <g class="out">
+    <rect x="42" y="392" width="296" height="56" rx="8" fill="#fff0f1"/>
+    <text x="190" y="427" fill="#ac2634">Cited answers · LLM optional</text>
+    <rect x="392" y="392" width="296" height="56" rx="8" fill="#e5f6f1"/>
+    <text x="540" y="427" fill="#066c5d">Team and defense matrix</text>
+    <rect x="742" y="392" width="296" height="56" rx="8" fill="#eaf1ff"/>
+    <text x="890" y="427" fill="#295797">Local SD 1.5 (optional)</text>
+  </g>
+</svg>
