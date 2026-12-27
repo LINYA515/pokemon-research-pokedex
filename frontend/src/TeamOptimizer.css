@@ -46,7 +46,7 @@
 .optimizer-members article > button { display: flex; align-items: center; flex-direction: column; width: 100%; padding: 0; }
 .optimizer-members article > button:hover h3 { color: var(--red); }
 .optimizer-members .pokemon-art, .optimizer-members .art-fallback { width: 84px; height: 84px; object-fit: contain; margin-bottom: 5px; }
-.optimizer-members h3 { font-size: 14px; margin: 4px 0 6px; }
+.optimizer-members h3 { font-size: 14px; margin: 4px 0 6px; max-width: 100%; overflow-wrap: anywhere; }
 .optimizer-members article > button > small { color: var(--muted); font-size: 10px; }
 .optimizer-members .type-row { justify-content: center; flex-wrap: wrap; gap: 3px; }
 .optimizer-members .type-badge { padding: 2px 5px; font-size: 10px; }
@@ -83,6 +83,9 @@
   .optimizer-components strong { font-size: 18px; }
   .optimizer-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .optimizer-heading h2 { font-size: 18px; }
+  .optimizer-components > div { min-width: 0; overflow-wrap: anywhere; }
+  .optimizer-fields select { font-size: 12px; padding: 0 8px; }
+  .optimizer-result-heading { flex-wrap: wrap; }
 }
 @media (max-width: 360px) {
   .team-optimizer { padding: 12px; }

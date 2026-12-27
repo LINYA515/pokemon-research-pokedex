@@ -43,6 +43,8 @@ import {
   RotateCcw,
 } from "lucide-react";
 import "./style.css";
+import { LanguageSwitch, LocaleProvider, useLocale } from "./locale.jsx";
+import { catalogSearch, englishName } from "./language.js";
 import { parseIds, readIds, pageNumbers, evolutionLayers } from "./pokedex-state.js";
 import Workshop from "./Workshop.jsx";
 import TeamOptimizer from "./TeamOptimizer.jsx";
@@ -89,25 +91,25 @@ const TYPE_ICONS = {
   dark: Moon,
 };
 const STATS = [
-  ["hp", "HP", "#74b282"],
-  ["attack", "攻击", "#df7b79"],
-  ["defense", "防御", "#d9b75f"],
-  ["sp_attack", "特攻", "#73a8d4"],
-  ["sp_defense", "特防", "#6bb6bd"],
-  ["speed", "速度", "#aa88cb"],
+  ["hp", "HP", "HP", "#74b282"],
+  ["attack", "攻击", "Attack", "#df7b79"],
+  ["defense", "防御", "Defense", "#d9b75f"],
+  ["sp_attack", "特攻", "Sp. Atk", "#73a8d4"],
+  ["sp_defense", "特防", "Sp. Def", "#6bb6bd"],
+  ["speed", "速度", "Speed", "#aa88cb"],
 ];
 const EXAMPLES = [
-  "皮卡丘的种族值是多少？",
-  "列出第一世代所有火属性宝可梦",
-  "水和地面双属性有哪些弱点？",
-  "伊布有哪些进化形态？",
+  ["皮卡丘的种族值是多少？", "What are Pikachu’s base stats?"],
+  ["列出第一世代所有火属性宝可梦", "List all Generation I Fire types."],
+  ["水和地面双属性有哪些弱点？", "What is Water/Ground weak to?"],
+  ["伊布有哪些进化形态？", "What can Eevee evolve into?"],
 ];
 const NAV = [
-  { id: "dex", name: "图鉴", icon: BookOpen },
-  { id: "chat", name: "问答", icon: MessageCircle },
-  { id: "team", name: "队伍", icon: Users },
-  { id: "workshop", name: "创作", icon: Sparkles },
-  { id: "data", name: "数据", icon: Database },
+  { id: "dex", name: "图鉴", en: "Pokédex", icon: BookOpen },
+  { id: "chat", name: "问答", en: "Q&A", icon: MessageCircle },
+  { id: "team", name: "队伍", en: "Team", icon: Users },
+  { id: "workshop", name: "创作", en: "Create", icon: Sparkles },
+  { id: "data", name: "数据", en: "Data", icon: Database },
 ];
 const number = (id) => `#${String(id).padStart(4, "0")}`;
 async function api(path, body, signal) {
@@ -134,6 +136,7 @@ async function api(path, body, signal) {
   return data;
 }
 function TypeBadge({ type }) {
+  const { typeName } = useLocale();
   const Icon = TYPE_ICONS[type.name_en] || Circle;
   return (
     <span
@@ -141,18 +144,19 @@ function TypeBadge({ type }) {
       style={{ "--type": TYPE_COLORS[type.name_en] || "#777c88" }}
     >
       <Icon size={11} />
-      {type.name}
+      {typeName(type)}
     </span>
   );
 }
 function Art({ pokemon, className = "", detail = false, priority = false }) {
+  const { t, name } = useLocale();
   const [error, setError] = useState(null);
   const stage = error?.id === pokemon.id ? error.stage : 0;
   const size = detail ? 512 : 256;
   return stage >= 2 ? (
     <div className={`art-fallback ${className}`}>
       <BookOpen size={32} />
-      <small>图像暂不可用</small>
+      <small>{t("图像暂不可用", "Artwork unavailable")}</small>
     </div>
   ) : (
     <img
@@ -163,7 +167,7 @@ function Art({ pokemon, className = "", detail = false, priority = false }) {
           ? pokemon.artwork
           : `/api/artwork/${pokemon.id}?size=${size}&v=1`
       }
-      alt={pokemon.name}
+      alt={name(pokemon)}
       width={detail ? 475 : 256}
       height={detail ? 475 : 256}
       loading={priority ? "eager" : "lazy"}
@@ -187,33 +191,36 @@ function IconButton({ title, children, ...props }) {
   );
 }
 function ErrorNotice({ children, onRetry }) {
+  const { t, message } = useLocale();
   return (
     <div className="notice error" role="alert">
       <CircleHelp size={17} />
-      <span>{children}</span>
+      <span>{message(children)}</span>
       {onRetry && (
         <button className="text-button" onClick={onRetry}>
-          重试
+          {t("重试", "Retry")}
         </button>
       )}
     </div>
   );
 }
 function PokemonCard({ pokemon, selected, onSelect, priority, favorite, onFavorite, viewed, member }) {
+  const { t, name } = useLocale();
+  const favoriteLabel = favorite ? t(`取消收藏${pokemon.name}`, `Unfavorite ${name(pokemon)}`) : t(`收藏${pokemon.name}`, `Favorite ${name(pokemon)}`);
   return (
     <article
       className={`pokemon-card ${selected ? "selected" : ""}`}
       style={{"--card-type": TYPE_COLORS[pokemon.types[0]?.name_en] || "#777c88"}}
     >
-      <button className="pokemon-card-main" onClick={() => onSelect(pokemon.id)} aria-label={`查看${pokemon.name}`} aria-pressed={selected}>
+      <button className="pokemon-card-main" onClick={() => onSelect(pokemon.id)} aria-label={t(`查看${pokemon.name}`, `View ${name(pokemon)}`)} aria-pressed={selected}>
         <span className="dex-number">{number(pokemon.id)}</span>
         <Art pokemon={pokemon} priority={priority} />
-        <span className="card-identity"><strong>{pokemon.name}</strong><small className="card-english">{pokemon.name_en}</small></span>
+        <span className="card-identity"><strong>{name(pokemon)}</strong><small className="card-english" lang={t("en", "zh-CN")}>{t(englishName(pokemon), pokemon.name)}</small></span>
         <span className="type-row">{pokemon.types.map((t) => <TypeBadge key={t.id} type={t} />)}</span>
-        <span className="card-total">种族值 <b>{pokemon.total}</b></span>
+        <span className="card-total">{t("种族值", "Base total")} <b>{pokemon.total}</b></span>
       </button>
-      <button className={`favorite-button ${favorite ? "is-favorite" : ""}`} title={favorite ? `取消收藏${pokemon.name}` : `收藏${pokemon.name}`} aria-label={favorite ? `取消收藏${pokemon.name}` : `收藏${pokemon.name}`} aria-pressed={favorite} onClick={() => onFavorite(pokemon.id)}><Star size={17} fill={favorite ? "currentColor" : "none"}/></button>
-      {(viewed || member) && <span className="card-record" title={member ? "已在队伍" : "已浏览"}>{member ? <Users size={12}/> : <Eye size={12}/>}</span>}
+      <button className={`favorite-button ${favorite ? "is-favorite" : ""}`} title={favoriteLabel} aria-label={favoriteLabel} aria-pressed={favorite} onClick={() => onFavorite(pokemon.id)}><Star size={17} fill={favorite ? "currentColor" : "none"}/></button>
+      {(viewed || member) && <span className="card-record" title={member ? t("已在队伍", "On team") : t("已浏览", "Viewed")}>{member ? <Users size={12}/> : <Eye size={12}/>}</span>}
     </article>
   );
 }
@@ -230,6 +237,7 @@ function download(name, data) {
 }
 
 function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavorite, onViewed, modal, isActive }) {
+  const { lang, t, name, typeName } = useLocale();
   const [data, setData] = useState(null),
     [error, setError] = useState(""),
     [tab, setTab] = useState("profile"),
@@ -277,26 +285,29 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
     };
   }, [modal, isActive]);
   const added = team.includes(id);
+  const englishEntry = lang === "en" && data?.description_en;
+  const parentName = (id) => name(data.evolution.find((parent) => parent.id === id)) || number(id);
   return (
-    <aside ref={panel} className="inspector" aria-label="宝可梦详情" role={modal ? "dialog" : undefined} aria-modal={modal || undefined}>
+    <aside ref={panel} className="inspector" aria-label={t("宝可梦详情", "Pokémon details")} role={modal ? "dialog" : undefined} aria-modal={modal || undefined}>
       <div className="inspector-top">
         <span className="dex-number">{number(id)}</span>
+        {modal && <LanguageSwitch />}
         <div className="button-row">
           <IconButton
-            title="上一只"
+            title={t("上一只", "Previous Pokémon")}
             disabled={id <= 1}
             onClick={() => onSelect(id - 1)}
           >
             <ChevronLeft size={18} />
           </IconButton>
           <IconButton
-            title="下一只"
+            title={t("下一只", "Next Pokémon")}
             disabled={id >= 1025}
             onClick={() => onSelect(id + 1)}
           >
             <ChevronRight size={18} />
           </IconButton>
-          <IconButton title="关闭详情" onClick={onClose}>
+          <IconButton title={t("关闭详情", "Close details")} onClick={onClose}>
             <X size={18} />
           </IconButton>
         </div>
@@ -306,7 +317,7 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
       ) : !data || data.id !== id ? (
         <div className="loading">
           <LoaderCircle className="spin" />
-          正在读取图鉴
+          {t("正在读取图鉴", "Loading Pokédex…")}
         </div>
       ) : (
         <>
@@ -318,15 +329,15 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
           >
             <span className="technical-mark">POKÉDEX RECORD</span>
             <Art pokemon={data} detail priority />
-            <button className={`favorite-button detail-favorite ${favorite ? "is-favorite" : ""}`} title={favorite ? "取消收藏" : "收藏宝可梦"} aria-label={favorite ? "取消收藏" : "收藏宝可梦"} aria-pressed={favorite} onClick={() => onFavorite(id)}><Star size={20} fill={favorite ? "currentColor" : "none"}/></button>
+            <button className={`favorite-button detail-favorite ${favorite ? "is-favorite" : ""}`} title={favorite ? t("取消收藏", "Unfavorite") : t("收藏宝可梦", "Add to favorites")} aria-label={favorite ? t("取消收藏", "Unfavorite") : t("收藏宝可梦", "Add to favorites")} aria-pressed={favorite} onClick={() => onFavorite(id)}><Star size={20} fill={favorite ? "currentColor" : "none"}/></button>
             <span className="generation-mark">
               GEN {String(data.generation).padStart(2, "0")}
             </span>
           </div>
           <div className="detail-name">
             <div>
-              <h2>{data.name}</h2>
-              <span className="english-name">{data.name_en}</span>
+              <h2>{name(data)}</h2>
+              <span className="english-name" lang={t("en", "zh-CN")}>{t(englishName(data), data.name)}</span>
             </div>
             <div className="type-row">
               {data.types.map((t) => (
@@ -334,7 +345,7 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
               ))}
             </div>
           </div>
-          <div className="detail-tabs" role="tablist" aria-label="详情分类" onKeyDown={(event) => {
+          <div className="detail-tabs" role="tablist" aria-label={t("详情分类", "Details")} onKeyDown={(event) => {
             const tabs = ["profile", "evolution", "defense"];
             const index = tabs.indexOf(tab);
             const next = event.key === "ArrowRight" ? (index + 1) % 3 : event.key === "ArrowLeft" ? (index + 2) % 3 : event.key === "Home" ? 0 : event.key === "End" ? 2 : null;
@@ -344,9 +355,9 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
             event.currentTarget.querySelector(`[data-tab="${tabs[next]}"]`)?.focus();
           }}>
             {[
-              ["profile", "资料"],
-              ["evolution", "进化"],
-              ["defense", "防御"],
+              ["profile", t("资料", "Profile")],
+              ["evolution", t("进化", "Evolution")],
+              ["defense", t("防御", "Defense")],
             ].map(([v, l]) => (
               <button
                 role="tab"
@@ -367,34 +378,34 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
             <>
               <div className="bio-grid">
                 <div>
-                  <label>分类</label>
-                  <span>{data.genus || "未收录"}</span>
+                  <label>{t("分类", "Category")}</label>
+                  <span>{(lang === "en" && data.genus_en) || data.genus || t("未收录", "Unknown")}</span>
                 </div>
                 <div>
-                  <label>身高 / 体重</label>
+                  <label>{t("身高 / 体重", "Height / Weight")}</label>
                   <span>
                     {data.height} m / {data.weight} kg
                   </span>
                 </div>
                 <div className="wide">
-                  <label>特性</label>
+                  <label>{t("特性", "Abilities")}</label>
                   <span>
                     {data.abilities
-                      .map((a) => `${a.name}${a.is_hidden ? "（隐藏）" : ""}`)
-                      .join(" · ") || "未收录"}
+                      .map((a) => `${name(a)}${a.is_hidden ? t("（隐藏）", " (hidden)") : ""}`)
+                      .join(" · ") || t("未收录", "Unknown")}
                   </span>
                 </div>
               </div>
               <div className="section-heading">
-                <h3>种族值</h3>
+                <h3>{t("种族值", "Base stats")}</h3>
                 <span>
-                  总和 <b>{data.total}</b>
+                  {t("总和", "Total")} <b>{data.total}</b>
                 </span>
               </div>
               <div className="stats">
-                {STATS.map(([key, label, color]) => (
+                {STATS.map(([key, zh, en, color]) => (
                   <div className="stat" key={key}>
-                    <span>{label}</span>
+                    <span>{t(zh, en)}</span>
                     <b>{data.stats[key]}</b>
                     <div className="stat-track">
                       <i
@@ -408,18 +419,18 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
                 ))}
               </div>
               <div className="description">
-                <h3>图鉴记录</h3>
-                <p>{data.description || "当前快照暂无描述。"}</p>
+                <h3>{t("图鉴记录", "Pokédex entry")}</h3>
+                <p>{englishEntry || data.description || t("当前快照暂无描述。", "No entry in this snapshot.")}</p>
                 <small>
-                  {data.description_version} · {data.description_language}
+                  {englishEntry ? [data.description_version_en, "English"].filter(Boolean).join(" · ") : `${data.description_version} · ${data.description_language}`}
                 </small>
               </div>
               <div className="ability-records">
-                <h3>特性记录</h3>
+                <h3>{t("特性记录", "Ability details")}</h3>
                 {data.abilities.map((ability) => <details key={ability.id}>
-                  <summary>{ability.name}{ability.is_hidden && <span>隐藏特性</span>}</summary>
-                  <p>{ability.effect || "当前快照暂无说明。"}</p>
-                  <small>{ability.language === "zh-hans" ? "简体中文" : "英语回退"}</small>
+                  <summary>{name(ability)}{ability.is_hidden && <span>{t("隐藏特性", "Hidden ability")}</span>}</summary>
+                  <p>{(lang === "en" && ability.effect_en) || ability.effect || t("当前快照暂无说明。", "No effect in this snapshot.")}</p>
+                  <small>{lang === "en" ? (ability.effect_en || ability.language === "en" ? "English" : "Chinese entry") : (ability.language === "zh-hans" ? "简体中文" : "英语回退")}</small>
                 </details>)}
               </div>
             </>
@@ -428,26 +439,26 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
             <div className="evolution-list">
               {data.evolution.length > 1 ? (
                 evolutionLayers(data.evolution).map((layer, index) => <div className="evolution-stage" key={index}>
-                  <h3>{index === 0 ? "基础阶段" : `第 ${index} 次进化`}</h3>
+                  <h3>{index === 0 ? t("基础阶段", "Base form") : t(`第 ${index} 次进化`, `Stage ${index}`)}</h3>
                   {layer.map((p) => <button key={p.id} className={`evolution-item ${p.id === id ? "current" : ""}`} onClick={() => onSelect(p.id)}>
-                    <Art pokemon={p}/><span><small>{number(p.id)}</small><strong>{p.name}</strong>{p.from && <small>由 {data.evolution.find((parent) => parent.id === p.from)?.name || number(p.from)} 进化</small>}</span><ChevronRight size={16}/>
+                    <Art pokemon={p}/><span><small>{number(p.id)}</small><strong>{name(p)}</strong>{p.from && <small>{t(`由 ${parentName(p.from)} 进化`, `Evolves from ${parentName(p.from)}`)}</small>}</span><ChevronRight size={16}/>
                   </button>)}
                 </div>)
               ) : (
-                <p>当前快照未收录其他进化关联。</p>
+                <p>{t("当前快照未收录其他进化关联。", "No other evolutions in this snapshot.")}</p>
               )}
               <p className="muted small">
-                按物种关系展示；具体进化条件以游戏版本为准。
+                {t("按物种关系展示；具体进化条件以游戏版本为准。", "Evolution requirements vary by game version.")}
               </p>
             </div>
           )}
           {tab === "defense" && (
             <div className="defense-panel">
-              <h3>受到攻击时的属性倍率</h3>
+              <h3>{t("受到攻击时的属性倍率", "Incoming damage by type")}</h3>
               <div className="defense-grid">
                 {data.defense.map((d) => (
                   <div key={d.type_id}>
-                    <span>{d.type_name}</span>
+                    <span>{typeName(d.type_name)}</span>
                     <b
                       className={`multiplier m${String(d.multiplier).replace(".", "_")}`}
                     >
@@ -457,7 +468,7 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
                 ))}
               </div>
               <p className="muted small">
-                仅计算属性。未计入特性、道具、天气和太晶化。
+                {t("仅计算属性。未计入特性、道具、天气和太晶化。", "Type matchups only. Abilities, items, weather and Terastallization are excluded.")}
               </p>
             </div>
           )}
@@ -468,10 +479,10 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
               onClick={() => onAsk(`介绍一下${data.name}`)}
             >
               <MessageCircle size={16} />
-              向博士提问
+              {t("向博士提问", "Ask Professor Oak")}
             </button>
             <IconButton
-              title={added ? "已在队伍" : team.length >= 6 ? "队伍已满（最多 6 只）" : "加入队伍"}
+              title={added ? t("已在队伍", "On team") : team.length >= 6 ? t("队伍已满（最多 6 只）", "Team full (6 max)") : t("加入队伍", "Add to team")}
               disabled={added || team.length >= 6}
               onClick={() => onAdd(id)}
             >
@@ -484,7 +495,7 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
             target="_blank"
             rel="noreferrer"
           >
-            PokeAPI 原始记录
+            {t("PokeAPI 原始记录", "View PokéAPI record")}
             <ArrowUpRight size={12} />
           </a>
         </>
@@ -494,6 +505,7 @@ function Inspector({ id, onSelect, onClose, onAsk, onAdd, team, favorite, onFavo
 }
 
 function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favorites, viewed, onFavorite, onViewed, modal, isActive }) {
+  const { t, typeName } = useLocale();
   const [search, setSearch] = useState(""),
     [type, setType] = useState(""),
     [type2, setType2] = useState(""),
@@ -513,7 +525,7 @@ function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favori
     setBusy(true);
     const timer = setTimeout(() => {
       const params = new URLSearchParams({
-        search,
+        search: catalogSearch(search),
         page: String(page),
         limit: "24",
         sort,
@@ -555,27 +567,27 @@ function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favori
       <section ref={scrollArea} className="catalog" inert={modal && selected ? true : undefined}>
         <div className="page-title">
           <div>
-            <h1>全国图鉴</h1>
-            <span className="count">{status?.pokemon_count || "—"} 个物种</span>
+            <h1>{t("全国图鉴", "National Pokédex")}</h1>
+            <span className="count">{status?.pokemon_count || "—"} {t("个物种", "species")}</span>
           </div>
           <span className="edition">GENERATION I · IX</span>
         </div>
-        <div className="collection-tabs" aria-label="图鉴范围">
-          {[["all", "全部", status?.pokemon_count ?? "—"], ["favorites", "收藏", favorites.length], ["viewed", "已浏览", viewed.length]].map(([key, label, count]) => <button key={key} className={scope === key ? "active" : ""} aria-pressed={scope === key} onClick={() => {setScope(key);setPage(1);}}>{label}<span>{count}</span></button>)}
+        <div className="collection-tabs" aria-label={t("图鉴范围", "Collection")}>
+          {[["all", t("全部", "All"), status?.pokemon_count ?? "—"], ["favorites", t("收藏", "Favorites"), favorites.length], ["viewed", t("已浏览", "Viewed"), viewed.length]].map(([key, label, count]) => <button key={key} className={scope === key ? "active" : ""} aria-pressed={scope === key} onClick={() => {setScope(key);setPage(1);}}>{label}<span>{count}</span></button>)}
         </div>
         <div className="filters">
           <label className="search-field">
             <Search size={18} />
             <input
-              aria-label="搜索宝可梦"
+              aria-label={t("搜索宝可梦", "Search Pokémon")}
               maxLength={100}
-              placeholder="搜索名称或图鉴编号"
+              placeholder={t("搜索名称或图鉴编号", "Search by name or number")}
               value={search}
               onChange={filter(setSearch)}
             />
             {search && (
               <IconButton
-                title="清除搜索"
+                title={t("清除搜索", "Clear search")}
                 onClick={() => {
                   setSearch("");
                   setPage(1);
@@ -585,49 +597,49 @@ function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favori
               </IconButton>
             )}
           </label>
-          <select aria-label="属性筛选" value={type} onChange={filter(setType)}>
-            <option value="">所有属性</option>
+          <select aria-label={t("属性筛选", "Type filter")} value={type} onChange={filter(setType)}>
+            <option value="">{t("所有属性", "All types")}</option>
             {types.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.name}
+                {typeName(t)}
               </option>
             ))}
           </select>
-          <select aria-label="第二属性筛选" value={type2} onChange={filter(setType2)}>
-            <option value="">第二属性不限</option>
-            {types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          <select aria-label={t("第二属性筛选", "Second type filter")} value={type2} onChange={filter(setType2)}>
+            <option value="">{t("第二属性不限", "2nd type")}</option>
+            {types.map((t) => <option key={t.id} value={t.id}>{typeName(t)}</option>)}
           </select>
           <select
-            aria-label="世代筛选"
+            aria-label={t("世代筛选", "Generation")}
             value={generation}
             onChange={filter(setGeneration)}
           >
-            <option value="">所有世代</option>
+            <option value="">{t("所有世代", "All gens")}</option>
             {Array.from({ length: 9 }, (_, i) => (
               <option key={i} value={i + 1}>
-                第 {i + 1} 世代
+                {t(`第 ${i + 1} 世代`, `Gen ${i + 1}`)}
               </option>
             ))}
           </select>
-          <IconButton title="重置筛选" onClick={resetFilters} disabled={!filtered && sort === "number"}><RotateCcw size={17}/></IconButton>
+          <IconButton title={t("重置筛选", "Reset filters")} onClick={resetFilters} disabled={!filtered && sort === "number"}><RotateCcw size={17}/></IconButton>
         </div>
         <div className="catalog-controls">
-          <label>排序 <select aria-label="图鉴排序" value={sort} onChange={filter(setSort)}>
-            <option value="number">图鉴编号升序</option><option value="id_desc">图鉴编号降序</option><option value="total_desc">种族值从高到低</option><option value="speed_desc">速度从高到低</option>
+          <label>{t("排序", "Sort")} <select aria-label={t("图鉴排序", "Sort Pokédex")} value={sort} onChange={filter(setSort)}>
+            <option value="number">{t("图鉴编号升序", "Number ↑")}</option><option value="id_desc">{t("图鉴编号降序", "Number ↓")}</option><option value="total_desc">{t("种族值从高到低", "Base total ↓")}</option><option value="speed_desc">{t("速度从高到低", "Speed ↓")}</option>
           </select></label>
-          <div className="view-switch" aria-label="显示方式">
-            <button title="网格视图" aria-label="网格视图" aria-pressed={layout === "grid"} className={layout === "grid" ? "active" : ""} onClick={() => setLayout("grid")}><LayoutGrid size={18}/></button>
-            <button title="列表视图" aria-label="列表视图" aria-pressed={layout === "list"} className={layout === "list" ? "active" : ""} onClick={() => setLayout("list")}><List size={18}/></button>
+          <div className="view-switch" aria-label={t("显示方式", "Display mode")}>
+            <button title={t("网格视图", "Grid view")} aria-label={t("网格视图", "Grid view")} aria-pressed={layout === "grid"} className={layout === "grid" ? "active" : ""} onClick={() => setLayout("grid")}><LayoutGrid size={18}/></button>
+            <button title={t("列表视图", "List view")} aria-label={t("列表视图", "List view")} aria-pressed={layout === "list"} className={layout === "list" ? "active" : ""} onClick={() => setLayout("list")}><List size={18}/></button>
           </div>
         </div>
         <div className="catalog-meta">
           <span aria-live="polite">
-            {filtered ? "筛选结果" : "默认形态"}{" "}
+            {filtered ? t("筛选结果", "Matches") : t("默认形态", "Default forms")}{" "}
             <b>{result?.total ?? "—"}</b>
           </span>
-          <span>{busy ? "读取中…" : type && type2 && type !== type2 ? "同时满足两个属性" : "点击卡片查看详情"}</span>
+          <span>{busy ? t("读取中…", "Loading…") : type && type2 && type !== type2 ? t("同时满足两个属性", "Both types required") : t("点击卡片查看详情", "Select a Pokémon for details")}</span>
         </div>
-        {scope !== "all" && <p className="collection-note">{scope === "favorites" ? "收藏" : "浏览记录"}仅保存在此浏览器中。</p>}
+        {scope !== "all" && <p className="collection-note">{scope === "favorites" ? t("收藏仅保存在此浏览器中。", "Favorites are saved in this browser only.") : t("浏览记录仅保存在此浏览器中。", "History is saved in this browser only.")}</p>}
         {error ? (
           <ErrorNotice onRetry={() => setReload((x) => x + 1)}>
             {error}
@@ -635,7 +647,7 @@ function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favori
         ) : result?.items.length === 0 ? (
           <div className="empty-state">
             <Search size={32} />
-            <h2>{scope !== "all" && !collectionIds ? scope === "favorites" ? "还没有收藏的宝可梦" : "还没有浏览记录" : "没有找到匹配的宝可梦"}</h2>
+            <h2>{scope !== "all" && !collectionIds ? scope === "favorites" ? t("还没有收藏的宝可梦", "No favorites yet") : t("还没有浏览记录", "No Pokémon viewed yet") : t("没有找到匹配的宝可梦", "No matching Pokémon")}</h2>
             <button
               className="text-button"
               onClick={() => {
@@ -643,7 +655,7 @@ function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favori
                 if (!collectionIds) setScope("all");
               }}
             >
-              {scope !== "all" && !collectionIds ? "浏览全部图鉴" : "清除筛选"}
+              {scope !== "all" && !collectionIds ? t("浏览全部图鉴", "Browse all Pokémon") : t("清除筛选", "Clear filters")}
             </button>
           </div>
         ) : (
@@ -670,11 +682,11 @@ function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favori
         {result?.total > 0 && (
           <div className="pagination">
             <span>
-              第 {page} / {result.pages} 页
+              {t(`第 ${page} / ${result.pages} 页`, `Page ${page} / ${result.pages}`)}
             </span>
             <div className="button-row">
               <IconButton
-                title="上一页"
+                title={t("上一页", "Previous page")}
                 disabled={page === 1 || busy}
                 onClick={() => setPage((p) => p - 1)}
               >
@@ -682,10 +694,10 @@ function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favori
               </IconButton>
               {pageNumbers(page, result.pages).map((n, index, numbers) => <React.Fragment key={n}>
                 {index > 0 && n - numbers[index - 1] > 1 && <span aria-hidden="true">…</span>}
-                <button className={`page-number ${page === n ? "active" : ""}`} aria-label={`第 ${n} 页`} aria-current={page === n ? "page" : undefined} disabled={busy} onClick={() => setPage(n)}>{n}</button>
+                <button className={`page-number ${page === n ? "active" : ""}`} aria-label={t(`第 ${n} 页`, `Page ${n}`)} aria-current={page === n ? "page" : undefined} disabled={busy} onClick={() => setPage(n)}>{n}</button>
               </React.Fragment>)}
               <IconButton
-                title="下一页"
+                title={t("下一页", "Next page")}
                 disabled={page >= result.pages || busy}
                 onClick={() => setPage((p) => p + 1)}
               >
@@ -715,6 +727,7 @@ function Catalog({ status, types, selected, onSelect, onAsk, onAdd, team, favori
 }
 
 function Answer({ message, onSelect }) {
+  const { t, name, message: notice } = useLocale();
   const r = message.result;
   const [visible, setVisible] = useState(24);
   return (
@@ -723,13 +736,13 @@ function Answer({ message, onSelect }) {
         <span className="professor-avatar">
           <FlaskConical size={18} />
         </span>
-        <strong>大木博士</strong>
+        <strong>{t("大木博士", "Professor Oak")}</strong>
         <span className="engine-label">
-          {r.engine === "llm" ? "模型生成" : "证据回答"}
+          {r.engine === "llm" ? t("模型生成", "Model answer") : t("证据回答", "Local evidence")}
         </span>
         <small>{r.latency_ms?.toFixed?.(0) ?? r.latency_ms} ms</small>
         <IconButton
-          title="导出这条问答"
+          title={t("导出这条问答", "Export this answer")}
           onClick={() =>
             download("pokedex-answer.json", {
               question: message.question,
@@ -744,15 +757,15 @@ function Answer({ message, onSelect }) {
       {r.warnings?.length > 0 && (
         <div className="answer-warnings">
           {r.warnings.map((w, i) => (
-            <p key={i}>{w}</p>
+            <p key={i}>{notice(w)}</p>
           ))}
         </div>
       )}
       {r.pokemon?.length > 0 && (
         <div className="answer-results">
           <div className="section-heading">
-            <h3>相关图鉴</h3>
-            <span>{r.total ?? r.pokemon.length} 条</span>
+            <h3>{t("相关图鉴", "Related Pokémon")}</h3>
+            <span>{r.total ?? r.pokemon.length} {t("条", "Pokémon")}</span>
           </div>
           <div className="answer-pokemon">
             {r.pokemon.slice(0, visible).map((p) => (
@@ -760,19 +773,19 @@ function Answer({ message, onSelect }) {
                 <Art pokemon={p} />
                 <span>
                   <small>{number(p.id)}</small>
-                  <strong>{p.name}</strong>
+                  <strong>{name(p)}</strong>
                 </span>
                 <ArrowUpRight size={14} />
               </button>
             ))}
           </div>
-          {r.pokemon.length > visible && <button className="text-button" onClick={() => setVisible((n) => n + 24)}>显示更多图鉴（已显示 {visible} / {r.pokemon.length}）</button>}
+          {r.pokemon.length > visible && <button className="text-button" onClick={() => setVisible((n) => n + 24)}>{t(`显示更多图鉴（已显示 ${visible} / ${r.pokemon.length}）`, `Show more (${visible} / ${r.pokemon.length})`)}</button>}
         </div>
       )}
       <div className="answer-details">
         <details>
           <summary>
-            检索与执行过程{" "}
+            {t("检索与执行过程", "Query steps")}{" "}
             <span>
               {r.mode} · {r.intent}
             </span>
@@ -780,15 +793,15 @@ function Answer({ message, onSelect }) {
           <ol>
             {r.trace?.map((t, i) => (
               <li key={i}>
-                <strong>{t.step}</strong>
-                <p>{t.detail}</p>
+                <strong>{notice(t.step)}</strong>
+                <p>{notice(t.detail)}</p>
               </li>
             ))}
           </ol>
         </details>
         <details>
           <summary>
-            引用来源 <span>{r.evidence?.length || 0} 条</span>
+            {t("引用来源", "Sources")} <span>{t(`${r.evidence?.length || 0} 条`, String(r.evidence?.length || 0))}</span>
           </summary>
           <div className="evidence-list">
             {r.evidence?.map((e, i) => (
@@ -808,6 +821,7 @@ function Answer({ message, onSelect }) {
   );
 }
 function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true }) {
+  const { lang, t, message } = useLocale();
   const [question, setQuestion] = useState(""),
     [messages, setMessages] = useState([]),
     [mode, setMode] = useState("R2"),
@@ -894,22 +908,22 @@ function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true })
     <section className="chat-page">
       <div className="page-title">
         <div>
-          <h1>博士问答</h1>
-          <span className="count">研究室</span>
+          <h1>{t("博士问答", "Ask Oak")}</h1>
+          <span className="count">{t("研究室", "Lab")}</span>
         </div>
         <div className="button-row">
           <select
-            aria-label="检索方案"
+            aria-label={t("检索方案", "Retrieval mode")}
             value={mode}
             onChange={(e) => setMode(e.target.value)}
             disabled={busy}
           >
-            <option value="R2">R2 完整性校验</option>
-            <option value="R1">R1 结构化检索</option>
-            <option value="R0">R0 文本检索</option>
+            <option value="R2">{t("R2 完整性校验", "R2 · Count check")}</option>
+            <option value="R1">{t("R1 结构化检索", "R1 · Structured")}</option>
+            <option value="R0">{t("R0 文本检索", "R0 · Text")}</option>
           </select>
           <IconButton
-            title="导出全部已完成问答"
+            title={t("导出全部已完成问答", "Export all answers")}
             disabled={!messages.length}
             onClick={() => download("pokedex-conversation.json", {
               exported_at: new Date().toISOString(),
@@ -920,10 +934,10 @@ function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true })
             <Download size={17} />
           </IconButton>
           <IconButton
-            title="清空对话"
+            title={t("清空对话", "Clear conversation")}
             disabled={busy || !messages.length}
             onClick={() => {
-              if (!active.current && window.confirm("清空全部已完成问答？此操作无法撤销，输入草稿会保留。")) {
+              if (!active.current && window.confirm(t("清空全部已完成问答？此操作无法撤销，输入草稿会保留。", "Clear all completed answers? This cannot be undone. Your draft will be kept."))) {
                 setMessages([]);
                 setError("");
                 setFailed(null);
@@ -941,13 +955,14 @@ function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true })
             <div className="research-emblem">
               <FlaskConical size={37} />
             </div>
-            <h2>每一次好奇，都值得探索。</h2>
-            <p>宝可梦研究室 · 大木博士</p>
+            <h2>{t("每一次好奇，都值得探索。", "What would you like to know?")}</h2>
+            <p>{t("宝可梦研究室 · 大木博士", "Professor Oak’s Pokémon Lab")}</p>
+            {lang === "en" && <p className="query-language">Type a question in Chinese or pick an example. Examples send the Chinese query.</p>}
             <div className="question-suggestions">
-              {EXAMPLES.map((q, i) => (
+              {EXAMPLES.map(([q, en], i) => (
                 <button key={q} onClick={() => ask(q)}>
                   <span className="example-index">0{i + 1}</span>
-                  <span>{q}</span>
+                  <span>{t(q, en)}</span>
                   <ArrowUpRight size={16} />
                 </button>
               ))}
@@ -966,13 +981,13 @@ function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true })
             <div className="user-question">{pending.question}</div>
             <div className="thinking" role="status">
               <LoaderCircle size={18} className="spin" />
-              <span>正在检索知识与核对规则…</span>
-              <IconButton title="取消等待" onClick={cancel}>
+              <span>{t("正在检索知识与核对规则…", "Checking evidence and rules…")}</span>
+              <IconButton title={t("取消等待", "Stop waiting")} onClick={cancel}>
                 <X size={18} />
               </IconButton>
             </div>
             <p className="muted small">
-              取消仅停止页面等待，服务端可能仍会继续处理请求。
+              {t("取消仅停止页面等待，服务端可能仍会继续处理请求。", "The server may continue processing after you stop waiting.")}
             </p>
           </div>
         )}
@@ -983,7 +998,7 @@ function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true })
             {error}
           </ErrorNotice>
         )}
-        {notice && <div className="notice" role="status">{notice}</div>}
+        {notice && <div className="notice" role="status">{message(notice)}</div>}
         <form
           className="composer"
           onSubmit={(e) => {
@@ -993,8 +1008,8 @@ function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true })
         >
           <textarea
             ref={input}
-            aria-label="向博士提问"
-            placeholder="向博士提问…"
+            aria-label={t("向博士提问", "Ask Professor Oak")}
+            placeholder={t("向博士提问…", "Ask in Chinese…")}
             maxLength={1000}
             rows={2}
             value={question}
@@ -1013,8 +1028,8 @@ function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true })
           />
           <button
             className="send-button"
-            title="发送问题"
-            aria-label="发送问题"
+            title={t("发送问题", "Send question")}
+            aria-label={t("发送问题", "Send question")}
             disabled={!question.trim() || busy}
           >
             {busy ? (
@@ -1027,16 +1042,26 @@ function Chat({ initialQuestion, onInitialConsumed, onSelect, isActive = true })
         <div className="composer-footer">
           <span>
             <ShieldCheck size={12} />
-            事实与计算以本地快照为依据
+            {t("事实与计算以本地快照为依据", "Local snapshot")}
           </span>
-          <span>独立提问 · 不继承上一轮条件</span>
+          <span>{t("独立提问 · 不继承上一轮条件", "Independent questions · Replies in Chinese")}</span>
         </div>
       </div>
     </section>
   );
 }
 
+function teamSummary(matchups, typeName) {
+  const weak = matchups.filter((m) => m.weak_count > 0).sort((a, b) =>
+    b.weak_count - a.weak_count ||
+    b.multipliers.reduce((sum, n) => sum + n, 0) - a.multipliers.reduce((sum, n) => sum + n, 0)
+  );
+  if (!weak.length) return "No team member takes extra damage from any type.";
+  return weak.map((m) => `${typeName(m.type_name)}: ${m.weak_count} weak, ${m.resist_count} resistant, ${m.immune_count} immune`).join("\n");
+}
+
 function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
+  const { lang, t, name, typeName, message } = useLocale();
   const [data, setData] = useState(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -1065,7 +1090,7 @@ function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
     <section className="team-page">
       <div className="page-title">
         <div>
-          <h1>我的队伍</h1>
+          <h1>{t("我的队伍", "My team")}</h1>
           <span className="count">{team.length} / 6</span>
         </div>
         <button
@@ -1074,12 +1099,12 @@ function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
           disabled={team.length >= 6}
         >
           <Plus size={16} />
-          添加成员
+          {t("添加成员", "Add member")}
         </button>
       </div>
       <div className="scope-note">
         <ShieldCheck size={17} />
-        属性防御分析 · 不包含特性、道具、天气、太晶化或配招
+        {t("属性防御分析 · 不包含特性、道具、天气、太晶化或配招", "Type matchups only. Excludes abilities, items, weather, Terastallization, and moves.")}
       </div>
       <TeamOptimizer api={api} team={team} currentMembers={data?.members || []} onApply={onApply} onSelect={onSelect} Art={Art} TypeBadge={TypeBadge} download={download} />
       {error && (
@@ -1090,16 +1115,16 @@ function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
       {!team.length ? (
         <div className="empty-state">
           <Users size={40} />
-          <h2>队伍还没有成员</h2>
+          <h2>{t("队伍还没有成员", "Your team is empty")}</h2>
           <button className="primary" onClick={onBrowse}>
-            前往图鉴
+            {t("前往图鉴", "Open Pokédex")}
             <ArrowUpRight size={16} />
           </button>
         </div>
       ) : busy ? (
         <div className="loading">
           <LoaderCircle className="spin" />
-          正在计算属性倍率
+          {t("正在计算属性倍率", "Calculating matchups…")}
         </div>
       ) : (
         data &&
@@ -1109,7 +1134,7 @@ function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
               {data.members.map((p) => (
                 <article key={p.id} className="team-member">
                   <IconButton
-                    title={`移除${p.name}`}
+                    title={t(`移除${p.name}`, `Remove ${name(p)}`)}
                     onClick={() => onRemove(p.id)}
                   >
                     <X size={15} />
@@ -1120,7 +1145,7 @@ function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
                   >
                     <Art pokemon={p} />
                     <small>{number(p.id)}</small>
-                    <h3>{p.name}</h3>
+                    <h3>{name(p)}</h3>
                   </button>
                   <div className="type-row">
                     {p.types.map((t) => (
@@ -1129,34 +1154,34 @@ function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
                   </div>
                 </article>
               ))}
-              {Array.from({length: 6 - data.members.length}, (_, index) => <button key={`empty-${index}`} className="team-empty-slot" onClick={onBrowse} aria-label={`添加第 ${data.members.length + index + 1} 位成员`}><Plus size={24}/><span>空位 {data.members.length + index + 1}</span></button>)}
+              {Array.from({length: 6 - data.members.length}, (_, index) => <button key={`empty-${index}`} className="team-empty-slot" onClick={onBrowse} aria-label={t(`添加第 ${data.members.length + index + 1} 位成员`, `Add member ${data.members.length + index + 1}`)}><Plus size={24}/><span>{t("空位", "Slot")} {data.members.length + index + 1}</span></button>)}
             </div>
             <div className="section-heading large">
-              <h2>防御属性矩阵</h2>
+              <h2>{t("防御属性矩阵", "Defensive matchups")}</h2>
               <IconButton
-                title="导出队伍分析"
+                title={t("导出队伍分析", "Export team analysis")}
                 onClick={() => download("pokedex-team.json", data)}
               >
                 <Download size={18} />
               </IconButton>
             </div>
-            <label className="matrix-filter"><input type="checkbox" checked={weaknessOnly} onChange={(event) => setWeaknessOnly(event.target.checked)}/>只看队伍的弱点属性</label>
-            <p className="muted small">横向滚动可查看全部成员。弱点数为受到大于 1 倍伤害的成员数量。</p>
+            <label className="matrix-filter"><input type="checkbox" checked={weaknessOnly} onChange={(event) => setWeaknessOnly(event.target.checked)}/>{t("只看队伍的弱点属性", "Show weaknesses only")}</label>
+            <p className="muted small">{t("横向滚动可查看全部成员。弱点数为受到大于 1 倍伤害的成员数量。", "Scroll sideways to see all members. The Weak column counts those taking more than 1× damage.")}</p>
             <div className="table-scroll">
               <table className="matchup-table">
                 <thead>
                   <tr>
-                    <th>攻击属性</th>
+                    <th>{t("攻击属性", "Attack type")}</th>
                     {data.members.map((p) => (
-                      <th key={p.id}>{p.name}</th>
+                      <th key={p.id}>{name(p)}</th>
                     ))}
-                    <th>弱点数</th>
+                    <th>{t("弱点数", "Weak")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.matchups.filter((m) => !weaknessOnly || m.weak_count > 0).map((m) => (
                     <tr key={m.type_id}>
-                      <th>{m.type_name}</th>
+                      <th>{typeName(m.type_name)}</th>
                       {m.multipliers.map((n, i) => (
                         <td key={i}>
                           <span
@@ -1175,15 +1200,13 @@ function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
               </table>
             </div>
             <div className="team-summary">
-              <h3>分析记录</h3>
+              <h3>{t("分析记录", "Team summary")}</h3>
               <p>
-                {typeof data.summary === "string"
-                  ? data.summary
-                  : JSON.stringify(data.summary)}
+                {lang === "en" ? teamSummary(data.matchups, typeName) : data.summary}
               </p>
               {data.warnings?.map((w, i) => (
                 <p className="muted" key={i}>
-                  {w}
+                  {message(w)}
                 </p>
               ))}
             </div>
@@ -1194,34 +1217,35 @@ function Team({ team, onRemove, onBrowse, onSelect, onApply }) {
   );
 }
 function DataPage({ status, onRefresh }) {
+  const { t, message } = useLocale();
   return (
     <section className="data-page">
       <div className="page-title">
         <div>
-          <h1>知识库</h1>
-          <span className="count">本地快照</span>
+          <h1>{t("知识库", "Knowledge base")}</h1>
+          <span className="count">{t("本地快照", "Local snapshot")}</span>
         </div>
-        <IconButton title="刷新数据状态" onClick={onRefresh}>
+        <IconButton title={t("刷新数据状态", "Refresh database status")} onClick={onRefresh}>
           <RefreshCw size={18} />
         </IconButton>
       </div>
       <div className="data-summary">
         <div>
-          <span>默认形态物种</span>
+          <span>{t("默认形态物种", "Species")}</span>
           <strong>{status?.pokemon_count ?? "—"}</strong>
         </div>
         <div>
-          <span>知识文档</span>
+          <span>{t("知识文档", "Documents")}</span>
           <strong>{status?.document_count ?? "—"}</strong>
         </div>
         <div>
-          <span>常规属性</span>
+          <span>{t("常规属性", "Types")}</span>
           <strong>18</strong>
         </div>
       </div>
-      <h2>数据与检索</h2>
+      <h2>{t("数据与检索", "Data and retrieval")}</h2>
       <dl className="metadata">
-        <dt>数据源</dt>
+        <dt>{t("数据源", "Source")}</dt>
         <dd>
           <a
             href="https://github.com/PokeAPI/pokeapi"
@@ -1232,49 +1256,47 @@ function DataPage({ status, onRefresh }) {
             <ArrowUpRight size={13} />
           </a>
         </dd>
-        <dt>快照版本</dt>
+        <dt>{t("快照版本", "Snapshot")}</dt>
         <dd>
           {typeof status?.data_version === "object"
             ? JSON.stringify(status.data_version)
-            : status?.data_version || "正在读取"}
+            : message(status?.data_version) || t("正在读取", "Loading…")}
         </dd>
-        <dt>检索引擎</dt>
+        <dt>{t("检索引擎", "Retriever")}</dt>
         <dd>
           {typeof status?.retrieval === "object"
             ? JSON.stringify(status.retrieval)
-            : status?.retrieval || "正在读取"}
+            : message(status?.retrieval) || t("正在读取", "Loading…")}
         </dd>
-        <dt>生成模型</dt>
+        <dt>{t("生成模型", "Chat model")}</dt>
         <dd>
           {status?.model?.configured
             ? status.model.name ||
               status.model.model ||
-              "已配置，调用时验证连接"
-            : "未配置 · 使用确定性证据回答"}
+              t("已配置，调用时验证连接", "Configured · Connection checked on use")
+            : t("未配置 · 使用确定性证据回答", "Local evidence only")}
         </dd>
-        <dt>结构化计算</dt>
-        <dd>SQLite 条件查询 · NetworkX 进化关系 · 属性倍率乘积</dd>
-        <dt>来源关系</dt>
+        <dt>{t("结构化计算", "Computation")}</dt>
+        <dd>{t("SQLite 条件查询 · NetworkX 进化关系 · 属性倍率乘积", "SQL filters · NetworkX evolution graph · Type multipliers")}</dd>
+        <dt>{t("来源关系", "Provenance")}</dt>
         <dd>
-          文本、关系与结构化字段来自同一 PokeAPI 上游，不构成独立来源交叉验证。
+          {t("文本、关系与结构化字段来自同一 PokeAPI 上游，不构成独立来源交叉验证。", "The text, graph and database share one PokéAPI source. They cannot independently verify one another.")}
         </dd>
-        <dt>版本边界</dt>
+        <dt>{t("版本边界", "Coverage")}</dt>
         <dd>
-          当前快照的默认形态与现代 18
-          属性规则；不是任意历史游戏版本的完整数据库。
+          {t("当前快照的默认形态与现代 18 属性规则；不是任意历史游戏版本的完整数据库。", "Default forms and the modern 18-type chart. Historical game rules may differ.")}
         </dd>
       </dl>
-      <h2>使用边界</h2>
+      <h2>{t("使用边界", "Usage notes")}</h2>
       <div className="data-notes">
         <p>
-          本项目用于课程学习与研究，非官方产品。宝可梦名称、形象及相关素材版权归各权利人所有。
+          {t("本项目用于课程学习与研究，非官方产品。宝可梦名称、形象及相关素材版权归各权利人所有。", "An unofficial educational project. Pokémon names and artwork belong to their respective rights holders.")}
         </p>
         <p>
-          图片原始来源为 PokeAPI sprites 仓库，优先读取本地缓存。
-          数据库快照存于本地。描述缺失时保留英文回退与语言标识。
+          {t("图片原始来源为 PokeAPI sprites 仓库，优先读取本地缓存。数据库快照存于本地。描述缺失时保留英文回退与语言标识。", "The app caches PokéAPI artwork and the database locally. Entry labels identify the source language when a translation is missing.")}
         </p>
         <p>
-          问题、检索证据只在配置并启用生成模型后发送到指定模型服务。未配置时不调用付费模型。
+          {t("问题、检索证据只在配置并启用生成模型后发送到指定模型服务。未配置时不调用付费模型。", "Questions and evidence go to an external model only when configured and enabled. No paid chat service is called by default.")}
         </p>
       </div>
       <a
@@ -1283,7 +1305,7 @@ function DataPage({ status, onRefresh }) {
         target="_blank"
         rel="noreferrer"
       >
-        查看完整运行状态
+        {t("查看完整运行状态", "View full status")}
         <ArrowUpRight size={13} />
       </a>
     </section>
@@ -1291,6 +1313,7 @@ function DataPage({ status, onRefresh }) {
 }
 
 function App() {
+  const { t, message } = useLocale();
   const [view, setView] = useState("dex"),
     [status, setStatus] = useState(null),
     [types, setTypes] = useState([]),
@@ -1403,11 +1426,11 @@ function App() {
   }
   return (
     <div className="app">
-      <nav className="nav-rail" aria-label="主导航" inert={settings || (compact && selected && view === "dex") ? true : undefined}>
+      <nav className="nav-rail" aria-label={t("主导航", "Main navigation")} inert={settings || (compact && selected && view === "dex") ? true : undefined}>
         <button
           className="brand-symbol"
-          aria-label="返回图鉴"
-          title="宝可梦图鉴"
+          aria-label={t("返回图鉴", "Back to Pokédex")}
+          title={t("宝可梦图鉴", "Pokédex")}
           onClick={() => setView("dex")}
         >
           <span />
@@ -1419,10 +1442,11 @@ function App() {
               className={view === n.id ? "active" : ""}
               onClick={() => setView(n.id)}
               aria-current={view === n.id ? "page" : undefined}
-              title={n.name}
+              aria-label={t(n.name, n.en)}
+              title={t(n.name, n.en)}
             >
               <n.icon size={23} />
-              <span>{n.name}</span>
+              <span>{t(n.name, n.en)}</span>
               {n.id === "team" && team.length > 0 && <i>{team.length}</i>}
             </button>
           ))}
@@ -1435,8 +1459,8 @@ function App() {
       <header className="app-header" inert={settings || (compact && selected && view === "dex") ? true : undefined}>
         <div className="brand-text">
           <strong>
-            宝可梦图鉴<span className="brand-slash"> / </span>
-            <span className="brand-subtitle">大木博士研究室</span>
+            {t("宝可梦图鉴", "Pokédex")}<span className="brand-slash"> / </span>
+            <span className="brand-subtitle">{t("大木博士研究室", "Professor Oak’s Lab")}</span>
           </strong>
           <small>POKÉDEX · RESEARCH EDITION</small>
         </div>
@@ -1448,14 +1472,15 @@ function App() {
               }
             />
             {statusError
-              ? "连接异常"
+              ? t("连接异常", "Connection error")
               : status?.ready
-                ? "本地知识库已就绪"
+                ? t("本地知识库已就绪", "Local data ready")
                 : status
-                  ? "知识库未就绪"
-                  : "正在连接"}
+                  ? t("知识库未就绪", "Data unavailable")
+                  : t("正在连接", "Connecting…")}
           </span>
-          <IconButton title="运行设置" onClick={() => setSettings(true)}>
+          {!(compact && selected && view === "dex") && <LanguageSwitch />}
+          <IconButton title={t("运行设置", "Settings")} onClick={() => setSettings(true)}>
             <Settings size={20} />
           </IconButton>
         </div>
@@ -1508,7 +1533,7 @@ function App() {
       {toast && (
         <div className="toast" role="status">
           <Check size={16} />
-          {toast}
+          {message(toast)}
         </div>
       )}
       {settings && (
@@ -1525,27 +1550,28 @@ function App() {
             aria-labelledby="settings-title"
           >
             <div className="section-heading">
-              <h2 id="settings-title">运行设置</h2>
-              <IconButton title="关闭设置" onClick={() => setSettings(false)}>
+              <h2 id="settings-title">{t("运行设置", "Settings")}</h2>
+              <IconButton title={t("关闭设置", "Close settings")} onClick={() => setSettings(false)}>
                 <X size={20} />
               </IconButton>
             </div>
+            <div className="settings-language"><span>{t("界面语言", "Interface language")}</span><LanguageSwitch /></div>
             <dl>
-              <dt>生成模式</dt>
+              <dt>{t("生成模式", "Answer mode")}</dt>
               <dd>
-                {status?.model?.configured ? "已配置模型服务" : "本地证据回答"}
+                {status?.model?.configured ? t("已配置模型服务", "Chat model configured") : t("本地证据回答", "Local evidence")}
               </dd>
-              <dt>模型</dt>
-              <dd>{status?.model?.name || status?.model?.model || "未配置"}</dd>
-              <dt>检索</dt>
+              <dt>{t("模型", "Model")}</dt>
+              <dd>{status?.model?.name || status?.model?.model || t("未配置", "Not configured")}</dd>
+              <dt>{t("检索", "Retrieval")}</dt>
               <dd>
                 {typeof status?.retrieval === "object"
                   ? JSON.stringify(status.retrieval)
-                  : status?.retrieval || "—"}
+                  : message(status?.retrieval) || "—"}
               </dd>
             </dl>
             <p className="muted">
-              模型连接由服务端环境变量配置。API 密钥不会保存到浏览器。
+              {t("模型连接由服务端环境变量配置。API 密钥不会保存到浏览器。", "Configure the model on the server. API keys stay out of the browser.")}
             </p>
             <button
               className="primary"
@@ -1555,7 +1581,7 @@ function App() {
               }}
             >
               <Database size={16} />
-              查看知识库状态
+              {t("查看知识库状态", "View database status")}
             </button>
           </section>
         </div>
@@ -1563,4 +1589,4 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(<LocaleProvider><App /></LocaleProvider>);

@@ -39,7 +39,11 @@ The Pokédex, evidence-based Q&A, and team optimizer run on a CPU without an API
   </tr>
 </table>
 
-Click any screenshot to enlarge it. The interface, example queries, and detailed research guides are in Chinese. The Q&A example uses local evidence only. The team score and workshop image each come from a single demo. See the [experiment records](docs/research/README.md) for aggregate results.
+Click any screenshot to enlarge it. The screenshots show the Chinese interface. The Q&A example uses local evidence only. The team score and workshop image each come from a single demo. See the [experiment records](docs/research/README.md) for aggregate results.
+
+**Switch languages** using **中文 / EN** in the header or Settings. The app opens in Chinese by default. Your browser remembers your choice and syncs it across tabs on the same site. If local storage is blocked, the change lasts until you reload or close the page.
+
+Search the Pokédex by English name, Chinese name, or number. The Q&A parser expects Chinese. Selecting an English example submits the corresponding Chinese question. Answers and source passages stay in their original language.
 
 ## Quick start
 
@@ -97,6 +101,7 @@ To check the published numbers without installing the app, run `python docs/rese
 <summary>Data version, scope, and local storage</summary>
 
 - `scripts/build_data.py` writes `data/pokedex.sqlite` and `data/manifest.json`. The manifest records sources, download times, and hashes. When a Chinese description is missing, the app labels the English fallback.
+- English Pokédex entries and ability descriptions come from the matching snapshot in `data/raw/<commit>/`. If you deploy only the SQLite database, the app uses the available text in the database for missing English entries.
 - The database covers default forms. The graph omits some evolution conditions. Defensive multipliers account for basic types only, excluding moves, abilities, items, weather, and Terastallization.
 - The app caches artwork from [PokéAPI/sprites](https://github.com/PokeAPI/sprites) in `data/artwork/`. The artwork follows a moving upstream branch, separate from the pinned CSV snapshot.
 - Teams, favorites, and browsing history stay in the current browser. The app handles each question independently and clears the conversation on refresh.

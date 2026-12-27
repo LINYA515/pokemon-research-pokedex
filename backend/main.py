@@ -13,6 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StrictInt
 
+from .display_en import with_english_details
 from .engine import Clarify, PokedexEngine
 from .llm import model_status
 from .artwork import ArtworkCache, ArtworkUnavailable, artwork_headers, etag_matches
@@ -153,10 +154,12 @@ def pokemon_list(search: str = Query("", max_length=100), type: int | None = Que
 
 @app.get("/api/pokemon/{pokemon_id}")
 def pokemon_detail(pokemon_id: int):
+    engine = get_engine()
     try:
-        return get_engine().detail(pokemon_id)
+        detail = engine.detail(pokemon_id)
     except KeyError as exc:
         raise HTTPException(404, "图鉴中没有该宝可梦。") from exc
+    return with_english_details(engine, detail)
 
 
 @app.post("/api/ask")
