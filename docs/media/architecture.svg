@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" role="img" aria-labelledby="title desc">
+  <title id="title">图鉴的数据来源与三条应用路径</title>
+  <desc id="desc">React 经 FastAPI 请求图鉴服务。服务使用由 PokéAPI 快照构建的本地 SQLite 数据库，支持证据问答、六成员组队和提示词构造。模型解释和本地出图均可选。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; }
+    .title { font-size: 24px; font-weight: 700; fill: #172b40; }
+    .body { font-size: 20px; fill: #344d65; }
+    .out { font-size: 20px; font-weight: 600; }
+    .line { stroke: #7890a4; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="490" rx="16" fill="#f3f6f9"/>
+  <g transform="translate(26 24)">
+    <rect width="494" height="86" rx="12" fill="#182e45"/>
+    <g transform="translate(27 25)" stroke="#c4e0f4" stroke-width="2.6" fill="none">
+      <rect width="43" height="34" rx="5"/><path d="M0 10h43M8 5h3m4 0h3m-5 12-5 5 5 5m16-10 5 5-5 5"/>
+    </g>
+    <g fill="#fff" font-size="23" font-weight="600">
+      <text x="185" y="52">React + Vite</text><text x="391" y="52">FastAPI</text>
+    </g>
+    <path d="M280 43h38m-9-8 9 8-9 8" stroke="#89b7d6" stroke-width="3" fill="none"/>
+  </g>
+  <g transform="translate(560 24)">
+    <rect width="494" height="86" rx="12" fill="#182e45"/>
+    <g transform="translate(49 29)" stroke="#c4e0f4" stroke-width="2.6" fill="none">
+      <ellipse rx="20" ry="8"/><path d="M-20 0v27a20 8 0 0 0 40 0V0m-40 13a20 8 0 0 0 40 0"/>
+    </g>
+    <g fill="#fff" font-size="23" font-weight="600">
+      <text x="185" y="52">PokéAPI 快照</text><text x="391" y="52">SQLite</text>
+    </g>
+    <path d="M280 43h38m-9-8 9 8-9 8" stroke="#89b7d6" stroke-width="3" fill="none"/>
+  </g>
+  <g class="line">
+    <path d="M273 110v27m534-27v27M190 164v-19q0-8 8-8h684q8 0 8 8v19m-350-27v27"/>
+    <path d="m183 157 7 7 7-7m336 0 7 7 7-7m336 0 7 7 7-7"/>
+  </g>
+  <g fill="#fff" stroke="#dbe3eb" stroke-width="1.5">
+    <rect x="26" y="175" width="328" height="291" rx="12"/>
+    <rect x="376" y="175" width="328" height="291" rx="12"/>
+    <rect x="726" y="175" width="328" height="291" rx="12"/>
+  </g>
+  <g class="title">
+    <text x="190" y="224">图鉴问答</text>
+    <text x="540" y="224">六成员组队</text>
+    <text x="890" y="224">创作工坊</text>
+  </g>
+  <path d="M51 245h278m72 0h278m72 0h278" stroke="#dbe3eb" stroke-width="1.5"/>
+  <g class="body">
+    <text x="190" y="283">识别物种和筛选条件</text>
+    <text x="190" y="322">SQL 查询、进化图与属性规则</text>
+    <text x="190" y="361">TF-IDF 或 E5 + FAISS</text>
+    <text x="540" y="283">筛选候选，锁定成员</text>
+    <text x="540" y="322">计算 18 种属性的防御倍率</text>
+    <text x="540" y="361">遗传算法搜索并评分</text>
+    <text x="890" y="283">选择主题、形态和成长阶段</text>
+    <text x="890" y="322">从图鉴描述提取外观线索</text>
+    <text x="890" y="361">编辑提示词，按需加载 LoRA</text>
+  </g>
+  <g class="out">
+    <rect x="42" y="392" width="296" height="56" rx="8" fill="#fff0f1"/>
+    <text x="190" y="427" fill="#ac2634">证据回答 · 可选模型解释</text>
+    <rect x="392" y="392" width="296" height="56" rx="8" fill="#e5f6f1"/>
+    <text x="540" y="427" fill="#066c5d">推荐队伍与防御矩阵</text>
+    <rect x="742" y="392" width="296" height="56" rx="8" fill="#eaf1ff"/>
+    <text x="890" y="427" fill="#295797">可选 SD 1.5 本地出图</text>
+  </g>
+</svg>

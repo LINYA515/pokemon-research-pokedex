@@ -12,7 +12,7 @@
 
 ## 宝可梦图片、名称和商标
 
-网页图片按需来自 [PokéAPI/sprites](https://github.com/PokeAPI/sprites) 的 `official-artwork` 路径，不随本仓库分发。
+网页图片按需来自 [PokéAPI/sprites](https://github.com/PokeAPI/sprites) 的 `official-artwork` 路径。README 的图鉴、问答和组队截图包含界面中显示的缩略图。仓库不提供独立立绘文件或素材集，截图中的第三方形象和商标不适用本项目的 MIT 许可。创作工坊截图展示一次本机生成结果，未用作对照评测的输入。
 
 上游 [LICENCE.txt](https://github.com/PokeAPI/sprites/blob/master/LICENCE.txt) 明确说明图像内容版权归 The Pokémon Company，同时说明仓库的 CC0 发布安排。该安排不能被概括为“所有宝可梦图像均由本项目按 MIT 授权”；第三方权利与商标仍需单独考虑。PokéAPI 的上述许可也明确提示 Pokémon 及其角色名称属于 Nintendo 的商标。
 

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="278" viewBox="0 0 1080 278" role="img" aria-labelledby="title desc">
+  <title id="title">首轮问答的自动核对结果</title>
+  <desc id="desc">每组 180 题。R0 只有 51 题可核对，其中 50 题通过。R1 和 R2 各有 173 题通过，7 题未通过。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; }
+  </style>
+  <rect width="1080" height="278" rx="14" fill="#f6f8fb"/>
+  <text x="32" y="43" fill="#415b74" font-size="20" font-weight="600" text-anchor="start">检索模式</text>
+  <text x="254" y="43" fill="#415b74" font-size="20" font-weight="600" text-anchor="start">每组 180 题</text>
+  <rect x="718" y="28" width="15" height="15" rx="3" fill="#097969"/>
+  <text x="742" y="43" fill="#415b74" font-size="20" font-weight="600" text-anchor="start">通过</text>
+  <rect x="826" y="28" width="15" height="15" rx="3" fill="#c63343"/>
+  <text x="850" y="43" fill="#415b74" font-size="20" font-weight="600" text-anchor="start">未通过</text>
+  <rect x="959" y="28" width="15" height="15" rx="3" fill="#c5d1df"/>
+  <text x="983" y="43" fill="#415b74" font-size="20" font-weight="600" text-anchor="start">未评分</text>
+  <path d="M32 65L1048 65" stroke="#d9e2ea" stroke-width="1.5" fill="none"/>
+  <text x="32" y="112" fill="#192f46" font-size="22" font-weight="700" text-anchor="start">R0</text>
+  <text x="87" y="112" fill="#415b74" font-size="20" font-weight="500" text-anchor="start">文本检索</text>
+  <rect x="254" y="91" width="120.0" height="28" fill="#097969"/>
+  <text x="784" y="113" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">50</text>
+  <rect x="374.0" y="91" width="2.4" height="28" fill="#c63343"/>
+  <text x="913" y="113" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">1</text>
+  <rect x="376.4" y="91" width="309.6" height="28" fill="#c5d1df"/>
+  <text x="1046" y="113" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">129</text>
+  <text x="32" y="175" fill="#192f46" font-size="22" font-weight="700" text-anchor="start">R1</text>
+  <text x="87" y="175" fill="#415b74" font-size="20" font-weight="500" text-anchor="start">结构化执行</text>
+  <rect x="254" y="154" width="415.2" height="28" fill="#097969"/>
+  <text x="784" y="176" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">173</text>
+  <rect x="669.2" y="154" width="16.8" height="28" fill="#c63343"/>
+  <text x="913" y="176" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">7</text>
+  <text x="1046" y="176" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">0</text>
+  <text x="32" y="238" fill="#192f46" font-size="22" font-weight="700" text-anchor="start">R2</text>
+  <text x="87" y="238" fill="#415b74" font-size="20" font-weight="500" text-anchor="start">分批合并核对</text>
+  <rect x="254" y="217" width="415.2" height="28" fill="#097969"/>
+  <text x="784" y="239" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">173</text>
+  <rect x="669.2" y="217" width="16.8" height="28" fill="#c63343"/>
+  <text x="913" y="239" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">7</text>
+  <text x="1046" y="239" fill="#192f46" font-size="23" font-weight="600" text-anchor="end">0</text>
+</svg>

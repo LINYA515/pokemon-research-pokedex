@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="359" viewBox="0 0 1080 359" role="img" aria-labelledby="title desc">
+  <title id="title">CLIP 相似度的配对差值</title>
+  <desc id="desc">以 9 条共同需求为样本。点为平均差，线为 95% 配对 bootstrap 区间。四个区间均包含零。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; }
+  </style>
+  <rect width="1080" height="359" rx="14" fill="#f6f8fb"/>
+  <text x="30" y="43" fill="#415b74" font-size="20" font-weight="600" text-anchor="start">比较条件</text>
+  <text x="345" y="43" fill="#415b74" font-size="20" font-weight="600" text-anchor="start">CLIP 均值差和 95% 配对区间</text>
+  <text x="1045" y="43" fill="#415b74" font-size="20" font-weight="600" text-anchor="end">均值差</text>
+  <path d="M30 65L1050 65" stroke="#d9e2ea" stroke-width="1.5" fill="none"/>
+  <path d="M366.0 78L366.0 304" stroke="#d2dce6" stroke-width="1.2" fill="none"/>
+  <text x="366.0" y="335" fill="#415b74" font-size="18" font-weight="400" text-anchor="middle">−0.015</text>
+  <path d="M471.0 78L471.0 304" stroke="#d2dce6" stroke-width="1.2" fill="none"/>
+  <text x="471.0" y="335" fill="#415b74" font-size="18" font-weight="400" text-anchor="middle">−0.010</text>
+  <path d="M576.0 78L576.0 304" stroke="#d2dce6" stroke-width="1.2" fill="none"/>
+  <text x="576.0" y="335" fill="#415b74" font-size="18" font-weight="400" text-anchor="middle">−0.005</text>
+  <path d="M681.0 78L681.0 304" stroke="#5c7187" stroke-width="2.4" fill="none"/>
+  <text x="681.0" y="335" fill="#415b74" font-size="18" font-weight="600" text-anchor="middle">0</text>
+  <path d="M786.0 78L786.0 304" stroke="#d2dce6" stroke-width="1.2" fill="none"/>
+  <text x="786.0" y="335" fill="#415b74" font-size="18" font-weight="400" text-anchor="middle">+0.005</text>
+  <path d="M891.0 78L891.0 304" stroke="#d2dce6" stroke-width="1.2" fill="none"/>
+  <text x="891.0" y="335" fill="#415b74" font-size="18" font-weight="400" text-anchor="middle">+0.010</text>
+  <text x="30" y="110" fill="#192f46" font-size="20" font-weight="500" text-anchor="start">原始需求加 LoRA</text>
+  <text x="314" y="110" fill="#415b74" font-size="17" font-weight="500" text-anchor="end">G2−G0</text>
+  <path d="M548.67 103L877.46 103" stroke="#c63343" stroke-width="4" fill="none"/>
+  <path d="M548.67 95L548.67 111" stroke="#c63343" stroke-width="3" fill="none"/>
+  <path d="M877.46 95L877.46 111" stroke="#c63343" stroke-width="3" fill="none"/>
+  <circle cx="707.26" cy="103" r="8.5" fill="#c63343" stroke="#fff" stroke-width="2"/>
+  <text x="1045" y="110" fill="#192f46" font-size="21" font-weight="600" text-anchor="end">+0.001251</text>
+  <text x="30" y="167" fill="#192f46" font-size="20" font-weight="500" text-anchor="start">增强需求加 LoRA</text>
+  <text x="314" y="167" fill="#415b74" font-size="17" font-weight="500" text-anchor="end">G3−G1</text>
+  <path d="M546.29 160L830.58 160" stroke="#c63343" stroke-width="4" fill="none"/>
+  <path d="M546.29 152L546.29 168" stroke="#c63343" stroke-width="3" fill="none"/>
+  <path d="M830.58 152L830.58 168" stroke="#c63343" stroke-width="3" fill="none"/>
+  <circle cx="676.0" cy="160" r="8.5" fill="#c63343" stroke="#fff" stroke-width="2"/>
+  <text x="1045" y="167" fill="#192f46" font-size="21" font-weight="600" text-anchor="end">−0.000238</text>
+  <text x="30" y="224" fill="#192f46" font-size="20" font-weight="500" text-anchor="start">基础模型改用增强提示</text>
+  <text x="314" y="224" fill="#415b74" font-size="17" font-weight="500" text-anchor="end">G1−G0</text>
+  <path d="M458.59 217L700.79 217" stroke="#3864ae" stroke-width="4" fill="none"/>
+  <path d="M458.59 209L458.59 225" stroke="#3864ae" stroke-width="3" fill="none"/>
+  <path d="M700.79 209L700.79 225" stroke="#3864ae" stroke-width="3" fill="none"/>
+  <circle cx="574.14" cy="217" r="8.5" fill="#3864ae" stroke="#fff" stroke-width="2"/>
+  <text x="1045" y="224" fill="#192f46" font-size="21" font-weight="600" text-anchor="end">−0.005088</text>
+  <text x="30" y="281" fill="#192f46" font-size="20" font-weight="500" text-anchor="start">LoRA 改用增强提示</text>
+  <text x="314" y="281" fill="#415b74" font-size="17" font-weight="500" text-anchor="end">G3−G2</text>
+  <path d="M353.94 274L723.77 274" stroke="#3864ae" stroke-width="4" fill="none"/>
+  <path d="M353.94 266L353.94 282" stroke="#3864ae" stroke-width="3" fill="none"/>
+  <path d="M723.77 266L723.77 282" stroke="#3864ae" stroke-width="3" fill="none"/>
+  <circle cx="542.88" cy="274" r="8.5" fill="#3864ae" stroke="#fff" stroke-width="2"/>
+  <text x="1045" y="281" fill="#192f46" font-size="21" font-weight="600" text-anchor="end">−0.006577</text>
+</svg>
