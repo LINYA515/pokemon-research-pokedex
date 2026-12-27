@@ -1,0 +1,12 @@
+# 先单独安装与服务器驱动匹配、支持 Blackwell 的官方 PyTorch 构建。
+diffusers==0.35.1
+transformers==4.57.6
+accelerate==1.10.1
+peft==0.17.1
+datasets==4.0.0
+pyarrow==20.0.0
+Pillow==12.2.0
+numpy==2.2.6
+safetensors==0.7.0
+tensorboard==2.20.0
+pytest>=8,<10

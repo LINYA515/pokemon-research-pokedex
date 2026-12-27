@@ -1,0 +1,36 @@
+--- a/backend/engine.py
++++ b/backend/engine.py
+@@ -201,8 +201,6 @@
+     def parse_constraints(self, text: str) -> Constraints:
+         c = Constraints()
+         rest = text.strip()
+-        # 此明确范围说明与现有查询（普通及隐藏槽位均计入）一致，不是跨条件的逻辑或。
+-        rest = re.sub(r"[（(]\s*普通特性\s*(?:或|和|与|及)\s*隐藏特性\s*均计入\s*[）)]", "", rest)
+         if "神兽" in rest or "幻兽" in rest:
+             raise Clarify("“神兽/幻兽”不是严格的数据标签，请明确使用“传说”或“幻”宝可梦。")
+         if re.search(r"(?:或|或者).*(?:且|并且)|(?:且|并且).*(?:或|或者)", rest):
+@@ -246,9 +244,6 @@
+             c.order = STAT_ALIASES[order_match[1]]
+             c.descending = order_match[2] not in ("最低", "最小", "升序", "从低到高")
+             rest = rest.replace(order_match[0], "")
+-            tie = re.search(r"[；;，,]\s*(" + aliases + r")相同时按全国图鉴编号升序排列[。.]?$", rest)
+-            if tie and STAT_ALIASES[tie[1]] == c.order:
+-                rest = rest[:tie.start()]
+         top = re.search(r"(?:前|top\s*)(\d+)\s*(?:只|个|名)?", rest, re.I)
+         if top:
+             c.top = int(top[1])
+@@ -443,13 +438,7 @@
+                     raise Clarify("这句话包含主动攻击方向。请明确防御方，例如“哪些攻击属性克制火系”，或查询防御方的弱点。")
+             if entities:
+                 p = entities[0]
+-                outside_name = question
+-                for name in (p["name"], p["name_en"]):
+-                    pattern = re.escape(name)
+-                    if name.isascii():
+-                        pattern = r"(?<![a-z])" + pattern + r"(?![a-z])"
+-                    outside_name = re.sub(pattern, "", outside_name, flags=re.I)
+-                if self.type_mentions(outside_name) and not re.search("攻击|受到|被|打", outside_name):
++                if self.type_mentions(question) and not re.search("攻击|受到|被|打", question):
+                     raise Clarify("请明确宝可梦名称之外的属性是攻击方还是条件；例如“电系攻击打巨沼怪是几倍”。默认形态的属性不能任意替换。")
+                 type_ids = [t["id"] for t in self.summary(p)["types"]]
+                 title = p["name"]

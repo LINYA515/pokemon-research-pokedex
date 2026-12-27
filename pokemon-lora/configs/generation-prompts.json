@@ -1,0 +1,794 @@
+[
+  {
+    "requirement_id": "fire-biped-juvenile",
+    "theme": "fire",
+    "body": "biped",
+    "stage": "juvenile",
+    "raw_prompt": "Original fire-themed monster, a cute juvenile creature, a bipedal body, flame accents and warm orange colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original fire-themed monster, a cute juvenile creature, a bipedal body, flame accents and warm orange colors; full-body line illustration, plain background. Reference-inspired motifs: small flame-shaped details, a clearly visible expressive tail. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:4",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/4/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:5",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/5/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:6",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/6/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "fire",
+      "body": "biped",
+      "stage": "juvenile",
+      "label": "火主题 · 双足 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "fire-biped-adult",
+    "theme": "fire",
+    "body": "biped",
+    "stage": "adult",
+    "raw_prompt": "Original fire-themed monster, an adult creature, a bipedal body, flame accents and warm orange colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original fire-themed monster, an adult creature, a bipedal body, flame accents and warm orange colors; full-body line illustration, plain background. Reference-inspired motifs: small flame-shaped details, a clearly visible expressive tail. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:4",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/4/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:5",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/5/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:6",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/6/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "fire",
+      "body": "biped",
+      "stage": "adult",
+      "label": "火主题 · 双足 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "fire-quadruped-juvenile",
+    "theme": "fire",
+    "body": "quadruped",
+    "stage": "juvenile",
+    "raw_prompt": "Original fire-themed monster, a cute juvenile creature, a quadrupedal body, flame accents and warm orange colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original fire-themed monster, a cute juvenile creature, a quadrupedal body, flame accents and warm orange colors; full-body line illustration, plain background. Reference-inspired motifs: small flame-shaped details, a clearly visible expressive tail. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:4",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/4/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:5",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/5/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:6",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/6/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "fire",
+      "body": "quadruped",
+      "stage": "juvenile",
+      "label": "火主题 · 四足 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "fire-quadruped-adult",
+    "theme": "fire",
+    "body": "quadruped",
+    "stage": "adult",
+    "raw_prompt": "Original fire-themed monster, an adult creature, a quadrupedal body, flame accents and warm orange colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original fire-themed monster, an adult creature, a quadrupedal body, flame accents and warm orange colors; full-body line illustration, plain background. Reference-inspired motifs: small flame-shaped details, a clearly visible expressive tail. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:4",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/4/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:5",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/5/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:6",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/6/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "fire",
+      "body": "quadruped",
+      "stage": "adult",
+      "label": "火主题 · 四足 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "fire-serpentine-juvenile",
+    "theme": "fire",
+    "body": "serpentine",
+    "stage": "juvenile",
+    "raw_prompt": "Original fire-themed monster, a cute juvenile creature, a serpentine body, flame accents and warm orange colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original fire-themed monster, a cute juvenile creature, a serpentine body, flame accents and warm orange colors; full-body line illustration, plain background. Reference-inspired motifs: small flame-shaped details, a clearly visible expressive tail. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:4",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/4/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:5",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/5/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:6",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/6/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "fire",
+      "body": "serpentine",
+      "stage": "juvenile",
+      "label": "火主题 · 蛇形 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "fire-serpentine-adult",
+    "theme": "fire",
+    "body": "serpentine",
+    "stage": "adult",
+    "raw_prompt": "Original fire-themed monster, an adult creature, a serpentine body, flame accents and warm orange colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original fire-themed monster, an adult creature, a serpentine body, flame accents and warm orange colors; full-body line illustration, plain background. Reference-inspired motifs: small flame-shaped details, a clearly visible expressive tail. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:4",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/4/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:5",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/5/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:6",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/6/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "fire",
+      "body": "serpentine",
+      "stage": "adult",
+      "label": "火主题 · 蛇形 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "water-biped-juvenile",
+    "theme": "water",
+    "body": "biped",
+    "stage": "juvenile",
+    "raw_prompt": "Original water-themed monster, a cute juvenile creature, a bipedal body, aquatic details and cool blue colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original water-themed monster, a cute juvenile creature, a bipedal body, aquatic details and cool blue colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, a rounded protective shell motif, smooth aquatic contours. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:7",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/7/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:8",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/8/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:9",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/9/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "water",
+      "body": "biped",
+      "stage": "juvenile",
+      "label": "水主题 · 双足 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "water-biped-adult",
+    "theme": "water",
+    "body": "biped",
+    "stage": "adult",
+    "raw_prompt": "Original water-themed monster, an adult creature, a bipedal body, aquatic details and cool blue colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original water-themed monster, an adult creature, a bipedal body, aquatic details and cool blue colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, a rounded protective shell motif, smooth aquatic contours. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:7",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/7/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:8",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/8/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:9",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/9/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "water",
+      "body": "biped",
+      "stage": "adult",
+      "label": "水主题 · 双足 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "water-quadruped-juvenile",
+    "theme": "water",
+    "body": "quadruped",
+    "stage": "juvenile",
+    "raw_prompt": "Original water-themed monster, a cute juvenile creature, a quadrupedal body, aquatic details and cool blue colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original water-themed monster, a cute juvenile creature, a quadrupedal body, aquatic details and cool blue colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, a rounded protective shell motif, smooth aquatic contours. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:7",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/7/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:8",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/8/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:9",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/9/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "water",
+      "body": "quadruped",
+      "stage": "juvenile",
+      "label": "水主题 · 四足 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "water-quadruped-adult",
+    "theme": "water",
+    "body": "quadruped",
+    "stage": "adult",
+    "raw_prompt": "Original water-themed monster, an adult creature, a quadrupedal body, aquatic details and cool blue colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original water-themed monster, an adult creature, a quadrupedal body, aquatic details and cool blue colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, a rounded protective shell motif, smooth aquatic contours. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:7",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/7/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:8",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/8/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:9",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/9/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "water",
+      "body": "quadruped",
+      "stage": "adult",
+      "label": "水主题 · 四足 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "water-serpentine-juvenile",
+    "theme": "water",
+    "body": "serpentine",
+    "stage": "juvenile",
+    "raw_prompt": "Original water-themed monster, a cute juvenile creature, a serpentine body, aquatic details and cool blue colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original water-themed monster, a cute juvenile creature, a serpentine body, aquatic details and cool blue colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, a rounded protective shell motif, smooth aquatic contours. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:7",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/7/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:8",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/8/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:9",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/9/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "water",
+      "body": "serpentine",
+      "stage": "juvenile",
+      "label": "水主题 · 蛇形 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "water-serpentine-adult",
+    "theme": "water",
+    "body": "serpentine",
+    "stage": "adult",
+    "raw_prompt": "Original water-themed monster, an adult creature, a serpentine body, aquatic details and cool blue colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original water-themed monster, an adult creature, a serpentine body, aquatic details and cool blue colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, a rounded protective shell motif, smooth aquatic contours. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:7",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/7/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:8",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/8/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:9",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/9/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "water",
+      "body": "serpentine",
+      "stage": "adult",
+      "label": "水主题 · 蛇形 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "grass-biped-juvenile",
+    "theme": "grass",
+    "body": "biped",
+    "stage": "juvenile",
+    "raw_prompt": "Original grass-themed monster, a cute juvenile creature, a bipedal body, leaf details and natural green colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original grass-themed monster, a cute juvenile creature, a bipedal body, leaf details and natural green colors; full-body line illustration, plain background. Reference-inspired motifs: a seed-shaped ornament, a flower-shaped ornament. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:1",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/1/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:2",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/2/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:3",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/3/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "grass",
+      "body": "biped",
+      "stage": "juvenile",
+      "label": "草主题 · 双足 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "grass-biped-adult",
+    "theme": "grass",
+    "body": "biped",
+    "stage": "adult",
+    "raw_prompt": "Original grass-themed monster, an adult creature, a bipedal body, leaf details and natural green colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original grass-themed monster, an adult creature, a bipedal body, leaf details and natural green colors; full-body line illustration, plain background. Reference-inspired motifs: a seed-shaped ornament, a flower-shaped ornament. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:1",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/1/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:2",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/2/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:3",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/3/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "grass",
+      "body": "biped",
+      "stage": "adult",
+      "label": "草主题 · 双足 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "grass-quadruped-juvenile",
+    "theme": "grass",
+    "body": "quadruped",
+    "stage": "juvenile",
+    "raw_prompt": "Original grass-themed monster, a cute juvenile creature, a quadrupedal body, leaf details and natural green colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original grass-themed monster, a cute juvenile creature, a quadrupedal body, leaf details and natural green colors; full-body line illustration, plain background. Reference-inspired motifs: a seed-shaped ornament, a flower-shaped ornament. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:1",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/1/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:2",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/2/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:3",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/3/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "grass",
+      "body": "quadruped",
+      "stage": "juvenile",
+      "label": "草主题 · 四足 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "grass-quadruped-adult",
+    "theme": "grass",
+    "body": "quadruped",
+    "stage": "adult",
+    "raw_prompt": "Original grass-themed monster, an adult creature, a quadrupedal body, leaf details and natural green colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original grass-themed monster, an adult creature, a quadrupedal body, leaf details and natural green colors; full-body line illustration, plain background. Reference-inspired motifs: a seed-shaped ornament, a flower-shaped ornament. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:1",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/1/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:2",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/2/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:3",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/3/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "grass",
+      "body": "quadruped",
+      "stage": "adult",
+      "label": "草主题 · 四足 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "grass-serpentine-juvenile",
+    "theme": "grass",
+    "body": "serpentine",
+    "stage": "juvenile",
+    "raw_prompt": "Original grass-themed monster, a cute juvenile creature, a serpentine body, leaf details and natural green colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original grass-themed monster, a cute juvenile creature, a serpentine body, leaf details and natural green colors; full-body line illustration, plain background. Reference-inspired motifs: a seed-shaped ornament, a flower-shaped ornament. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:1",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/1/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:2",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/2/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:3",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/3/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "grass",
+      "body": "serpentine",
+      "stage": "juvenile",
+      "label": "草主题 · 蛇形 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "grass-serpentine-adult",
+    "theme": "grass",
+    "body": "serpentine",
+    "stage": "adult",
+    "raw_prompt": "Original grass-themed monster, an adult creature, a serpentine body, leaf details and natural green colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original grass-themed monster, an adult creature, a serpentine body, leaf details and natural green colors; full-body line illustration, plain background. Reference-inspired motifs: a seed-shaped ornament, a flower-shaped ornament. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:1",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/1/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:2",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/2/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:3",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/3/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "grass",
+      "body": "serpentine",
+      "stage": "adult",
+      "label": "草主题 · 蛇形 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "electric-biped-juvenile",
+    "theme": "electric",
+    "body": "biped",
+    "stage": "juvenile",
+    "raw_prompt": "Original electric-themed monster, a cute juvenile creature, a bipedal body, lightning accents and bright yellow colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original electric-themed monster, a cute juvenile creature, a bipedal body, lightning accents and bright yellow colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, small lightning-shaped details. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:25",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/25/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:26",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/26/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:81",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/81/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "electric",
+      "body": "biped",
+      "stage": "juvenile",
+      "label": "电主题 · 双足 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "electric-biped-adult",
+    "theme": "electric",
+    "body": "biped",
+    "stage": "adult",
+    "raw_prompt": "Original electric-themed monster, an adult creature, a bipedal body, lightning accents and bright yellow colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original electric-themed monster, an adult creature, a bipedal body, lightning accents and bright yellow colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, small lightning-shaped details. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:25",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/25/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:26",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/26/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:81",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/81/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "electric",
+      "body": "biped",
+      "stage": "adult",
+      "label": "电主题 · 双足 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "electric-quadruped-juvenile",
+    "theme": "electric",
+    "body": "quadruped",
+    "stage": "juvenile",
+    "raw_prompt": "Original electric-themed monster, a cute juvenile creature, a quadrupedal body, lightning accents and bright yellow colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original electric-themed monster, a cute juvenile creature, a quadrupedal body, lightning accents and bright yellow colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, small lightning-shaped details. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:25",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/25/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:26",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/26/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:81",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/81/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "electric",
+      "body": "quadruped",
+      "stage": "juvenile",
+      "label": "电主题 · 四足 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "electric-quadruped-adult",
+    "theme": "electric",
+    "body": "quadruped",
+    "stage": "adult",
+    "raw_prompt": "Original electric-themed monster, an adult creature, a quadrupedal body, lightning accents and bright yellow colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original electric-themed monster, an adult creature, a quadrupedal body, lightning accents and bright yellow colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, small lightning-shaped details. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:25",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/25/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:26",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/26/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:81",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/81/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "electric",
+      "body": "quadruped",
+      "stage": "adult",
+      "label": "电主题 · 四足 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "electric-serpentine-juvenile",
+    "theme": "electric",
+    "body": "serpentine",
+    "stage": "juvenile",
+    "raw_prompt": "Original electric-themed monster, a cute juvenile creature, a serpentine body, lightning accents and bright yellow colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original electric-themed monster, a cute juvenile creature, a serpentine body, lightning accents and bright yellow colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, small lightning-shaped details. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:25",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/25/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:26",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/26/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:81",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/81/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "electric",
+      "body": "serpentine",
+      "stage": "juvenile",
+      "label": "电主题 · 蛇形 · 幼年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  },
+  {
+    "requirement_id": "electric-serpentine-adult",
+    "theme": "electric",
+    "body": "serpentine",
+    "stage": "adult",
+    "raw_prompt": "Original electric-themed monster, an adult creature, a serpentine body, lightning accents and bright yellow colors; full-body line illustration, plain background.",
+    "enhanced_prompt": "Original electric-themed monster, an adult creature, a serpentine body, lightning accents and bright yellow colors; full-body line illustration, plain background. Reference-inspired motifs: a clearly visible expressive tail, small lightning-shaped details. Distinct character silhouette.",
+    "evidence": [
+      {
+        "id": "description:25",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/25/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:26",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/26/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      },
+      {
+        "id": "description:81",
+        "source": "https://pokeapi.co/api/v2/pokemon-species/81/",
+        "snapshot": "2bf639e5572812a67d2b94903fdcb9d095f5aeb2"
+      }
+    ],
+    "requirements": {
+      "theme": "electric",
+      "body": "serpentine",
+      "stage": "adult",
+      "label": "电主题 · 蛇形 · 成年"
+    },
+    "note": "来源是图鉴事实；视觉线索转写、身体形态与成长阶段是创作设定，不代表官方物种或属性认证。",
+    "enhancement_method": "type-filtered descriptions + explicit visual cue rules v1"
+  }
+]

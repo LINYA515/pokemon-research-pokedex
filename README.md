@@ -1,8 +1,18 @@
 # 宝可梦研究图鉴 · Pokémon Research Pokédex
 
-一个可在本地运行的中文宝可梦网页应用：React/Vite 提供图鉴界面，FastAPI 使用 SQLite、文本检索和属性规则回答问题，并通过遗传算法推荐六成员队伍。
+通过中文图鉴查种族值、按条件列出完整名单、计算队伍弱点，也可以把图鉴中的视觉线索写进提示词，在本机创作新角色。仓库包含 React / FastAPI 应用、六成员组队算法、RAG 对照评测和 SD1.5 LoRA 训练与评估代码。
 
 **图鉴、证据问答和遗传算法组队无需 GPU 或语言模型。** 语义检索、外部聊天模型及本地图像生成均为可选功能。
+
+| 我想做什么 | 从这里开始 |
+|---|---|
+| 运行图鉴，试用问答和组队 | [快速开始](#快速开始) |
+| 审阅 240 道题、标准答案及评分规则 | [RAG 评测指南](research/README.md) · [题库](research/rag/questions.jsonl) |
+| 准备训练数据，训练、导出和导入 LoRA | [图像训练与评测](pokemon-lora/README.md) |
+| 不下载模型，核对历史结果 | [研究记录与匿名数据](docs/research/README.md) · [复算脚本](docs/research/summarize.py) |
+| 了解设计和实验版本之间的差异 | [系统与实验说明](docs/architecture.md) |
+
+仅查看历史实验时，克隆后在根目录执行 `python docs/research/summarize.py` 即可。默认只需要 Python 标准库，无需 API 密钥、在线服务或 GPU。
 
 ## 功能
 
@@ -88,7 +98,7 @@ python -m pip install -r requirements-experiments.txt
 python scripts/run_team_experiments.py --output results/genetic-team
 ```
 
-结果由本机实际运行生成；公开仓库不将原开发环境的实验记录或人工评测结论当作新机器的验证结果。
+运行命令会重新搜索并生成图表。历史对照结果另见 [组队实验汇总](docs/research/team-summary.csv)。
 
 ## 可选模型
 
@@ -140,12 +150,15 @@ npm run build
 | `backend/` | 图鉴查询、检索、模型适配、属性规则和遗传算法 |
 | `frontend/src/` | React 界面、状态管理及前端测试 |
 | `scripts/` | 数据重建、可选模型准备与组队对照实验 |
+| `research/rag/` | 问答题库、独立参考答案计算和评分规则 |
+| `pokemon-lora/` | 图文清洗、审核回放、训练、恢复、盲评和权重导出 |
+| `docs/research/` | 匿名指标、样本数、分析脚本和解释范围 |
 | `tests/` | 网页后端功能测试 |
 | `deploy/` | 通用轻量服务器配置与说明 |
 | `config*.example.json` | 不含秘密的配置示例 |
 
 ## 开源许可
 
-本项目自有源代码采用 [MIT License](LICENSE)。宝可梦名称、形象、第三方数据、依赖和模型不因本仓库开源而获得新的授权，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。本项目为非官方学习与研究项目，与相关权利人无隶属或背书关系。
+本项目自有源代码采用 [MIT License](LICENSE)。[图文审核补充标注](pokemon-lora/configs/ai-review-delta.json)单独采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。宝可梦名称、形象、第三方数据、依赖和模型保留各自的授权条件，详见[第三方声明](THIRD_PARTY_NOTICES.md)。本项目为非官方学习与研究项目，与相关权利人无隶属或背书关系。
 
 报告问题时请先删除密钥、个人路径和用户内容。安全问题参见 [SECURITY.md](SECURITY.md)。

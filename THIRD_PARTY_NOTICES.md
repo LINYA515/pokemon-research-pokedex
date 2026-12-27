@@ -28,6 +28,18 @@
 
 E5 脚本固定版本为 `614241f622f53c4eeff9890bdc4f31cfecc418b3`，SD1.5 脚本固定版本为 `451f4fe16113bff5a5d2269ed5ad43b0592e9a14`。实际下载与使用前应阅读对应模型发布者的完整条款；项目 MIT License 不消除模型的使用限制。
 
+## 训练与评估资源
+
+| 资源 | 固定来源 | 仓库内容 |
+|---|---|---|
+| 图文数据 | [reach-vb/pokemon-blip-captions](https://huggingface.co/datasets/reach-vb/pokemon-blip-captions/tree/3790f29981f74ca26bf11662048342e19c5b615e) | 提供校验、分组、划分和审核决定。图像和上游完整描述需另行获取 |
+| 参考训练程序 | [Diffusers 官方训练示例](https://github.com/huggingface/diffusers/blob/0f252be0ed42006c125ef4429156cb13ae6c1d60/examples/text_to_image/train_text_to_image_lora.py) | 通过 [下载脚本](pokemon-lora/download_trainer.py) 获取并校验。上游程序遵循其 Apache-2.0 许可 |
+| CLIP | [openai/clip-vit-base-patch32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268) | 仅提供文件校验清单、评估程序和实验数值 |
+
+[Pokémon BLIP captions 数据卡](https://huggingface.co/datasets/reach-vb/pokemon-blip-captions/blob/3790f29981f74ca26bf11662048342e19c5b615e/README.md)列出的原作者为 Justin N. M. Pinkney（2022），原始图像来自 Few Shot Pokémon，描述由 BLIP 生成。引用版本来自 reach-vb 对 lambdalabs 数据集的镜像。[审核差异](pokemon-lora/configs/ai-review-delta.json)记录本项目改写的描述、排除决定与重复组信息。这份补充标注按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 单独提供，不适用根目录的 MIT 代码许可。
+
+训练图文、模型及其衍生权重需按各自的上游条款使用。本仓库不附带数据库、图像集、模型权重或由第三方服务返回的原始对话。题目涉及的物种标识和属性事实取自上方注明的固定 PokéAPI 版本。
+
 ## 软件依赖
 
 React、Vite、Lucide、FastAPI、Uvicorn、NumPy、scikit-learn、NetworkX、Pillow 及可选推理/检索依赖保留各自的版权和许可证。版本声明见 `frontend/package-lock.json`、`requirements.txt` 和各可选 requirements 文件；安装包内附带的许可证应予保留。

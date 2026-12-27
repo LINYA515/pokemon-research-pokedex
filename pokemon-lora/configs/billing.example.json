@@ -1,0 +1,12 @@
+{
+  "provider": null,
+  "hourly_rate_cny": null,
+  "billing_quantum_minutes": null,
+  "spent_cny": 0,
+  "pilot_spent_cny": 0,
+  "storage_transfer_cny": null,
+  "total_cap_cny": 100,
+  "stop_billing_verified": false,
+  "stop_billing_instructions": null,
+  "note": "仅是待填写模板，不代表已取得价格或允许启动付费任务；运行结束仍需在平台核验停止计费。"
+}
